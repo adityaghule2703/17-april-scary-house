@@ -1,0 +1,829 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px auto;
+}
+
+.card {
+  width: 200px;
+  margin: 10px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card:last-child {
+  margin-right: 0px; /* Remove margin for the last card */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 181px;
+  border-radius: 5px;
+}
+
+.movie_name {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card_details h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  white-space: normal; /* Allow text to wrap */
+  overflow: hidden; /* Hide overflow text */
+  text-overflow: ellipsis; /* Show ellipsis for overflow text */
+}
+
+.card_details p {
+  margin: 5px 0;
+  font-size: 14px;
+  white-space: normal; /* Allow text to wrap */
+}
+
+.confirmation_popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 0; /* Set padding to zero */
+  margin: 0; /* Set margin to zero */
+  z-index: 1000;
+  width: 100mm; /* Adjusted width */
+  height: 100mm; /* Adjusted height */
+  overflow: auto; /* Added overflow to handle content exceeding dimensions */
+}
+
+.confirmation_popup .popup_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0px; /* Set padding to zero */
+  margin: 0px; /* Set margin to zero */
+}
+
+.confirmation_popup h1 {
+  font-size: 24px;
+  margin: 0px; /* Set margin to zero */
+}
+
+.confirmation_popup p {
+  font-size: 12px;
+  margin: 0px; /* Set margin to zero */
+}
+
+.confirmation_popup .row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0px; /* Set margin to zero */
+}
+
+.confirmation_popup .key {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0px; /* Set margin to zero */
+}
+
+.confirmation_popup .value {
+  font-size: 16px;
+  margin: 0px; /* Set margin to zero */
+}
+
+.confirmation_popup ul {
+  list-style-type: disc;
+  margin: 0px; /* Set margin to zero */
+  padding: 0px; /* Set padding to zero */
+  text-align: left;
+}
+
+.confirmation_popup li {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0px; /* Set margin to zero */
+  padding: 0px; /* Set padding to zero */
+}
+
+.confirmation_popup .thank-you {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.close_icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  color: black;
+}
+
+.confirmation_popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 20px;
+  z-index: 1000;
+  width: 100mm; /* Adjusted width */
+  height: 100mm; /* Adjusted height */
+  overflow: auto; /* Added overflow to handle content exceeding dimensions */
+}
+
+.confirmation_popup::-webkit-scrollbar {
+  width: 0px; /* Hide scrollbar on WebKit browsers (Chrome, Safari) */
+}
+
+.confirmation_popup {
+  scrollbar-width: none; /* Hide scrollbar on Firefox */
+}
+
+.confirmation_popup .popup_content {
+  flex-direction: row;
+  margin-top: 0px;
+}
+
+.confirmation_popup h2 {
+  margin: 0px;
+  font-size: 18px;
+}
+
+.confirmation_popup p {
+  margin: 0px;
+}
+
+.confirmation_popup select,
+.confirmation_popup input[type='number'] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.confirmation_popup button {
+  width: 100%;
+  padding: 8px 0px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.confirmation_popup button:hover {
+  background-color: #0056b3;
+}
+
+.close_icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  color: black;
+}
+
+/* Hide other elements when printing */
+/* Hide other elements when printing */
+/* Hide other elements when printing */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .confirmation_popup,
+  .confirmation_popup * {
+    visibility: visible;
+  }
+
+  .confirmation_popup .popup_content button,
+  .close_icon {
+    display: none;
+  }
+
+  .confirmation_popup {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100mm; /* Adjusted width for print */
+    height: 100mm; /* Adjusted height for print */
+    overflow: hidden;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    border: 2px solid black; /* Add border for print */
+    padding: 20px; /* Keep padding consistent */
+    z-index: 1000;
+  }
+
+  .confirmation_popup .popup_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100mm; /* Adjusted width for print */
+    height: 100mm; /* Adjusted height for print */
+  }
+  .ticket_rules {
+    margin-top: 5px;
+    display: flex;
+    // flex-direction: column; /* Align rules at the start */
+    align-items: start; /* Align rules at the start */
+  }
+
+  .ticket_rules h2 {
+    font-size: 16px;
+    margin-bottom: 5px; /* Adjust margin as needed */
+  }
+
+  .ticket_rules ul {
+    list-style-type: disc;
+    margin-bottom: 3px;
+    margin-left: 20px; /* Indent the list */
+  }
+
+  .ticket_rules li {
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.popup {
+  position: fixed;
+  top: 59%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px;
+  z-index: 999;
+  width: 600px;
+  height: 450px;
+  overflow-y: auto;
+}
+
+.popup::-webkit-scrollbar {
+  width: 0;
+}
+
+.popup {
+  scrollbar-width: none;
+}
+
+.popup_content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0 min(1rem, 1.5vw);
+  justify-content: center;
+  height: 410px;
+}
+
+.popup_content::-webkit-scrollbar {
+  width: 0;
+}
+
+.popup_content {
+  scrollbar-width: none;
+}
+.popup_content label {
+  text-indent: 0.5rem;
+  font-size: 1.125rem;
+  color: #075;
+}
+
+.popup_content input,
+.popup_content select {
+  display: block;
+  width: 100%;
+  font-size: 1.125rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.125rem;
+  background: #fff;
+  color: #555;
+  border: 0.0625rem solid #097;
+  border-radius: 0.25rem;
+}
+
+.popup_content button {
+  width: 100%;
+  padding: 8px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.popup_content button:hover {
+  background-color: #0056b3;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+}
+
+.body::-webkit-scrollbar {
+  width: 0;
+}
+
+.body {
+  scrollbar-width: none;
+}
+
+.tickets {
+  width: 100%;
+  height: 310px;
+  border: 0.4mm solid rgba(0, 0, 0, 0.08);
+  border-radius: 3mm;
+  box-sizing: border-box;
+  padding: 20px;
+  font-family: Poppins;
+  max-height: 96vh;
+  overflow: auto;
+  background: white;
+  box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.ticket_selector {
+  background: rgb(243, 243, 243);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 20px;
+  width: 100%;
+}
+
+.head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.seats {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 150px;
+  position: relative;
+}
+
+.status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.seats::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 220px;
+  height: 15px;
+  background: rgb(141, 198, 255);
+  border-radius: 0 0 3mm 3mm;
+  border-top: 0.3mm solid rgb(180, 180, 180);
+}
+
+.item {
+  font-size: 12px;
+  position: relative;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  transform: translate(0, -50%);
+  width: 10px;
+  height: 10px;
+  background: rgb(255, 255, 255);
+  outline: 0.2mm solid rgb(120, 120, 120);
+  border-radius: 0.3mm;
+}
+
+.item:nth-child(2)::before {
+  background: rgb(180, 180, 180);
+  outline: none;
+}
+
+.item:nth-child(3)::before {
+  background: rgb(28, 185, 120);
+  outline: none;
+}
+
+.all_seats {
+  display: grid;
+  grid-template-columns: repeat(4, 3fr);
+  grid-gap: 15px;
+  margin: 10px 0px;
+  margin-top: 10px;
+  position: relative;
+}
+
+.seat {
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 0.5mm;
+  outline: 0.3mm solid rgb(180, 180, 180);
+  cursor: pointer;
+}
+
+.all_seats input:checked + label {
+  background: rgb(28, 185, 120);
+  outline: none;
+}
+
+.seat.booked {
+  background: red;
+  outline: none;
+}
+
+input {
+  display: none;
+}
+
+.timings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.dates {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dates_item {
+  width: 50px;
+  height: 40px;
+  background: rgb(233, 233, 233);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 10px 0;
+  border-radius: 2mm;
+  cursor: pointer;
+}
+
+.day {
+  font-size: 12px;
+}
+
+.times {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.time {
+  font-size: 14px;
+  width: fit-content;
+  padding: 7px 14px;
+  background: rgb(233, 233, 233);
+  border-radius: 2mm;
+  cursor: pointer;
+}
+
+.timings input:checked + label {
+  background: rgb(28, 185, 120);
+  color: white;
+}
+
+.price {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.total span {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.price button {
+  background: rgb(60, 60, 60);
+  color: white;
+  font-family: Poppins;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 2mm;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+.popup-content input,
+.popup-content select {
+  display: none;
+  width: 104%;
+  font-size: 1.125rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.125rem;
+  background: #fff;
+  color: #555;
+  border: 0.0625rem solid #097;
+  border-radius: 0.25rem;
+}
+
+.discount-options input,
+.discount-options select {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.125rem;
+  background: #fff;
+  color: #555;
+  border: 0.0625rem solid #097;
+  border-radius: 0.25rem;
+}
+
+.count {
+  color: black;
+}
+
+.parent_container {
+  display: flex;
+  justify-content: center;
+}
+
+.ticket_container {
+  display: flex;
+  width: 50%;
+  justify-content: center;
+}
+
+.ticket_container {
+  width: 100%;
+  justify-content: center;
+}
+
+.movie_name {
+  font-size: 24px;
+}
+
+.description,
+.gst_no,
+.ticket_number,
+.date_time,
+.ticket_count,
+.ticket_price,
+.ticket_amount {
+  font-size: 12px;
+}
+
+.row {
+  margin-bottom: 3px;
+}
+
+.key {
+  font-size: 14px;
+}
+
+.value {
+  font-size: 12px;
+}
+
+.ticket_header {
+  text-align: center;
+}
+
+.movie_name {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.description {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.gst_no {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.ticket_details {
+  margin-top: 5px;
+}
+
+.ticket_number {
+  text-align: end;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.key {
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.value {
+  flex: 1;
+  text-align: right;
+}
+
+.date_time,
+.ticket_count,
+.ticket_price,
+.ticket_amount {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.ticket_rules {
+  margin-top: 5px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ticket_rules h2 {
+  font-size: 16px;
+}
+
+.ticket_rules ul {
+  list-style-type: disc;
+  margin-bottom: 3px;
+}
+
+.ticket_rules li {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.thank-you {
+  text-align: center;
+}
+
+.seat input[type='checkbox'] {
+  display: none;
+}
+
+.seat.booked {
+  background: rgb(180, 180, 180);
+}
+
+.seat input[type='checkbox']:checked + label {
+  background: rgb(28, 185, 120);
+}
+
+.time_Row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.time_slots {
+  display: flex;
+  gap: 10px; /* Adjust the gap between time inputs as needed */
+  margin-left: 5px;
+}
+
+.time_slots label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time_slots input {
+  margin-top: 2px; /* Space between label text and input */
+}
+
+.fields {
+  display: flex;
+  gap: 10px; /* Add space between the input fields */
+}
+
+.discount {
+  flex: 1; /* Allows the input fields to grow and fill the available space */
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+/* YourStyles.module.css */
+.admin_container {
+  text-align: center;
+}
+
+.toggle_buttons {
+  display: flex;
+  justify-content: end;
+  margin-bottom: -10px;
+}
+
+.toggle_button {
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: white;
+  font-weight: bold;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
+  margin: 5px; /* Adjust margin for spacing between buttons */
+  border-radius: 5px; /* Add border radius */
+  background-color: grey; /* Default grey color */
+}
+
+.toggle_button:hover {
+  transform: scale(1.05);
+}
+
+.toggle_button.nined.active,
+.toggle_button.interactiveVR.active,
+.toggle_button.threesixtyd.active {
+  background-color: rgb(0, 102, 255); /* Blue when active */
+}
+
+.toggle_button.active {
+  border: 2px solid #fff;
+}

@@ -1,0 +1,614 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.card {
+  width: 200px;
+  margin: 20px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card:last-child {
+  margin-right: 0; /* Remove margin for the last card */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 181px;
+  border-radius: 5px;
+}
+
+.movie_name {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card_details h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  white-space: normal; /* Allow text to wrap */
+  overflow: hidden; /* Hide overflow text */
+  text-overflow: ellipsis; /* Show ellipsis for overflow text */
+}
+
+.card_details p {
+  margin: 5px 0;
+  font-size: 14px;
+  white-space: normal; /* Allow text to wrap */
+}
+
+.confirmation_popup {
+  position: fixed;
+  top: 59%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 20px;
+  z-index: 1000;
+  max-width: 400px;
+  max-height: 510px;
+  overflow-y: auto;
+}
+
+.confirmation_popup::-webkit-scrollbar {
+  width: 0; /* Hide scrollbar on WebKit browsers (Chrome, Safari) */
+}
+
+.confirmation_popup {
+  scrollbar-width: none; /* Hide scrollbar on Firefox */
+}
+
+.confirmation_popup .popup_content {
+  display: flex;
+  flex-direction: column;
+  margin-top: -0px;
+}
+
+.confirmation_popup h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.confirmation_popup p {
+  margin: 0;
+}
+
+.confirmation_popup select,
+.confirmation_popup input[type='number'] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.confirmation_popup button {
+  width: 100%;
+  padding: 8px 0;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.confirmation_popup button:hover {
+  background-color: #0056b3;
+}
+
+.close_icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  color: black;
+}
+
+/* Hide other elements when printing */
+@media print {
+  /* Hide all elements by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Make the confirmation popup and its contents visible */
+  .confirmation_popup,
+  .confirmation_popup * {
+    visibility: visible;
+  }
+
+  /* Hide the button and close icon */
+  .confirmation_popup .popup_content button,
+  .close_icon {
+    display: none;
+  }
+
+  /* Center the confirmation popup */
+  .confirmation_popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120mm; /* Adjust to fit the content */
+    height: 180mm; /* Adjust to fit the content */
+    overflow: hidden;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+  }
+
+  /* Ensure content is centered within the popup */
+  .confirmation_popup .popup_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    /* Ensure padding fits within the page */
+    box-sizing: border-box;
+  }
+
+  /* Ensure the body size is sufficient to avoid page breaks */
+  body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100mm;
+    height: 180mm;
+  }
+}
+
+.popup {
+  position: fixed;
+  top: 59%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 15px;
+  z-index: 999;
+  max-width: 600px; /* Adjust as needed */
+  max-height: 500px; /* Adjust as needed */
+  overflow-y: auto; /* Add scrollbar if content exceeds max-height */
+}
+
+.popup::-webkit-scrollbar {
+  width: 0; /* Hide scrollbar on WebKit browsers (Chrome, Safari) */
+}
+
+.popup {
+  scrollbar-width: none; /* Hide scrollbar on Firefox */
+}
+
+.popup_content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0 min(1rem, 1.5vw);
+}
+
+.popup_content label {
+  text-indent: 0.5rem;
+  font-size: 1.125rem;
+  color: #075;
+}
+
+.popup_content input,
+.popup_content select {
+  display: block;
+  width: 100%;
+  font-size: 1.125rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.125rem;
+  background: #fff;
+  color: #555;
+  border: 0.0625rem solid #097;
+  border-radius: 0.25rem;
+}
+
+.popup_content button {
+  width: 100%; /* Make the button full width */
+  padding: 8px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.popup_content button:hover {
+  background-color: #0056b3;
+}
+body {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+.center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to right, rgb(162, 216, 162), rgb(102, 194, 102));
+}
+.tickets {
+  width: 550px;
+  height: fit-content;
+  border: 0.4mm solid rgba(0, 0, 0, 0.08);
+  border-radius: 3mm;
+  box-sizing: border-box;
+  padding: 10px;
+  font-family: poppins;
+  max-height: 96vh;
+  overflow: auto;
+  background: white;
+  box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.ticket_selector {
+  background: rgb(243, 243, 243);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 20px;
+}
+.head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.seats {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 150px;
+  position: relative;
+}
+.status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.seats::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 220px;
+  height: 7px;
+  background: rgb(141, 198, 255);
+  border-radius: 0 0 3mm 3mm;
+  border-top: 0.3mm solid rgb(180, 180, 180);
+}
+.item {
+  font-size: 12px;
+  position: relative;
+}
+.item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  transform: translate(0, -50%);
+  width: 10px;
+  height: 10px;
+  background: rgb(255, 255, 255);
+  outline: 0.2mm solid rgb(120, 120, 120);
+  border-radius: 0.3mm;
+}
+.item:nth-child(2)::before {
+  background: rgb(180, 180, 180);
+  outline: none;
+}
+.item:nth-child(3)::before {
+  background: rgb(28, 185, 120);
+  outline: none;
+}
+.all_seats {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-gap: 15px;
+  margin: 60px 0;
+  margin-top: 20px;
+  position: relative;
+}
+.seat {
+  width: 60px; /* Increase the width */
+  height: 60px; /* Increase the height */
+  background: white;
+  border-radius: 0.5mm;
+  outline: 0.3mm solid rgb(180, 180, 180);
+  cursor: pointer;
+}
+
+.all_seats input:checked + label {
+  background: rgb(28, 185, 120);
+  outline: none;
+}
+.seat.booked {
+  background: rgb(180, 180, 180);
+  outline: none;
+}
+input {
+  display: none;
+}
+.timings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+}
+.dates {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dates_item {
+  width: 50px;
+  height: 40px;
+  background: rgb(233, 233, 233);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 10px 0;
+  border-radius: 2mm;
+  cursor: pointer;
+}
+.day {
+  font-size: 12px;
+}
+.times {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.time {
+  font-size: 14px;
+  width: fit-content;
+  padding: 7px 14px;
+  background: rgb(233, 233, 233);
+  border-radius: 2mm;
+  cursor: pointer;
+}
+.timings input:checked + label {
+  background: rgb(28, 185, 120);
+  color: white;
+}
+.price {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+.total span {
+  font-size: 11px;
+  font-weight: 400;
+}
+.price button {
+  background: rgb(60, 60, 60);
+  color: white;
+  font-family: poppins;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 2mm;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+.popup-content input,
+.popup-content select {
+  display: none;
+  width: 100%;
+  font-size: 1.125rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.125rem;
+  background: #fff;
+  color: #555;
+  border: 0.0625rem solid #097;
+  border-radius: 0.25rem;
+}
+.discount-options input,
+.discount-options select {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.125rem;
+  background: #fff;
+  color: #555;
+  border: 0.0625rem solid #097;
+  border-radius: 0.25rem;
+}
+
+.count {
+  color: 'black';
+}
+
+.parent_container {
+  display: flex;
+  justify-content: center;
+}
+
+.ticket_container {
+  width: 300px;
+  border: 1px solid #000;
+  padding: 10px; /* Decrease padding to reduce height */
+  margin-top: 15px;
+  border: 2px solid black; /* Add border around the ticket container */
+  box-sizing: border-box;
+}
+
+/* Adjust font sizes */
+.movie_name {
+  font-size: 24px; /* Decrease font size for movie name */
+}
+
+.description,
+.gst_no,
+.ticket_number,
+.date_time,
+.ticket_count,
+.ticket_price,
+.ticket_amount {
+  font-size: 12px; /* Decrease font size for other details */
+}
+
+.row {
+  margin-bottom: 3px; /* Adjust margin for rows */
+}
+
+.key {
+  font-size: 14px; /* Decrease font size for keys */
+}
+
+.value {
+  font-size: 12px; /* Decrease font size for values */
+}
+
+.ticket_header {
+  text-align: center;
+}
+
+.movie_name {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.description {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.gst_no {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.ticket_details {
+  margin-top: 5px;
+}
+
+.ticket_number {
+  text-align: end;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.key {
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.value {
+  flex: 1;
+  text-align: right;
+}
+
+.date_time,
+.ticket_count,
+.ticket_price,
+.ticket_amount {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.ticket_rules {
+  margin-top: 5px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ticket_rules h2 {
+  font-size: 16px;
+}
+
+.ticket_rules ul {
+  list-style-type: disc;
+  margin-bottom: 3px;
+}
+
+.ticket_rules li {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.thank-you {
+  text-align: center;
+}
+
+.seat input[type='checkbox'] {
+  display: none; /* Hide the checkbox */
+}
+
+.seat.booked {
+  background: rgb(180, 180, 180); /* Color for booked seats */
+}
+
+.seat input[type='checkbox']:checked + label {
+  background: rgb(28, 185, 120); /* Color for selected seats */
+}
