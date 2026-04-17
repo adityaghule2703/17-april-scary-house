@@ -32,7 +32,7 @@ const AddOperator = () => {
   const handleFormSubmit = async (event) => {
     event.preventDefault()
     await handleOperatorSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/register-operator',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/register-operator',
       'POST',
       name, // Pass name instead of username
       username,

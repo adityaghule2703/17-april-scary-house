@@ -31,7 +31,7 @@ const MoviesList = () => {
 
   const fetchMoviesData = async () => {
     await fetchData(
-      'https://futuresind.com/scary-house-ticket-management/public/api/movies',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/movies',
       setMovies,
       setLoading,
       setError,
@@ -40,7 +40,7 @@ const MoviesList = () => {
 
   const handleDelete = async (id) => {
     handleDeleteFunction(
-      `https://futuresind.com/scary-house-ticket-management/public/api/movies/${id}`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/movies/${id}`,
       id,
       setMovies,
     )

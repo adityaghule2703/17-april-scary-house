@@ -26,7 +26,7 @@ const ExpenseCategory = () => {
   const handleSubmit = async (event) => {
     event.preventDefault()
     await handleExpenseCategorySubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/expense-categories',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/expense-categories',
       'POST',
       expenseCategory,
       description,

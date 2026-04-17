@@ -36,7 +36,7 @@ const ManagerDashboard = () => {
   async function fetchTotalGameTicketsAndMonth() {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/daywise',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/daywise',
       )
       const data = await response.json()
 
@@ -60,7 +60,7 @@ const ManagerDashboard = () => {
   async function fetchTotalMovieTicketsAndMonth() {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/tickets/daywisess',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/daywisess',
       )
       const responseData = await response.json()
 

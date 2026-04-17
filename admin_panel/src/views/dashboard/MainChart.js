@@ -31,7 +31,7 @@ const MainChart = ({ toggle }) => {
   async function fetchTotalTicketsAndMonth() {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/monthwise',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/monthwise',
       )
       const data = await response.json()
 
@@ -52,7 +52,7 @@ const MainChart = ({ toggle }) => {
   async function fetchTotalTicketsAndDays() {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/daywise',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/daywise',
       )
       const data = await response.json()
 
@@ -73,7 +73,7 @@ const MainChart = ({ toggle }) => {
   async function fetchTotalTicketsAndYear() {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/yearwise',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/yearwise',
       )
       const data = await response.json()
 

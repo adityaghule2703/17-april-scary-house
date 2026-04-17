@@ -22,6 +22,8 @@ const MovieReports = React.lazy(() => import('./views/theme/View/ViewMovieReport
 const CombinedReports = React.lazy(() => import('./views/theme/View/ViewCombinedReports.js'))
 const OperatorReports = React.lazy(() => import('./views/theme/View/ViewOperatorReport'))
 const OperatorGameReports = React.lazy(() => import('./views/theme/View/ViewOperatorGameReport'))
+const GameTicketWiseReports = React.lazy(() => import('./views/theme/View/GameTicketWiseReport.js'))
+const MovieTicketWiseReports = React.lazy(() => import('./views/theme/View/MovieTicketWiseReport.js'))
 
 const routes = [
   { path: '/', exact: true, name: 'Dashboard' },
@@ -66,6 +68,16 @@ const routes = [
     path: '/theme/operatormoviereports',
     name: 'Operator Movie Reports Section',
     element: <OperatorGameReports />,
+  },
+  {
+    path: '/theme/gameticketwisereport',
+    name: 'Game Ticketwise Reports Section',
+    element: <GameTicketWiseReports />,
+  },
+  {
+    path: '/theme/movieticketwisereport',
+    name: 'movie Ticketwise Reports Section',
+    element: <MovieTicketWiseReports />,
   },
 ]
 

@@ -26,7 +26,7 @@ const OperatorList = () => {
 
   const fetchOperatorData = async () => {
     await fetchMainData(
-      'https://futuresind.com/scary-house-ticket-management/public/api/managers?acc',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/managers?acc',
       setOperators,
       setLoading,
       setError,
@@ -37,7 +37,7 @@ const OperatorList = () => {
     const token = 'Bearer 67|Pl4OEjLvXCigAzw7LN88BaQ8IjQbw8iU9gddkbhxc76f46b6' // Use your token here
     try {
       await handleOperatorDeleteFunction(
-        `https://futuresind.com/scary-house-ticket-management/public/api/admin/delete-manager/${id}`,
+        `http://192.168.1.35/scary-house-ticket-management/public/api/admin/delete-manager/${id}`,
         id,
         token,
         setOperators,

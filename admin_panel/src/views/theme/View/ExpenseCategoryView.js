@@ -27,7 +27,7 @@ const ExpenseCategoryView = () => {
 
   const fetchExpenseCategoryData = async () => {
     await fetchData(
-      'https://futuresind.com/scary-house-ticket-management/public/api/expense-categories',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/expense-categories',
       setCategoryExpenses,
       setLoading,
       setError,
@@ -36,7 +36,7 @@ const ExpenseCategoryView = () => {
 
   const handleDelete = async (id) => {
     handleDeleteFunction(
-      `https://futuresind.com/scary-house-ticket-management/public/api/expense-categories/${id}`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/expense-categories/${id}`,
       id,
       setCategoryExpenses,
     )

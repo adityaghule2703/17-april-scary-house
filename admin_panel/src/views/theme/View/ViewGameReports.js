@@ -32,11 +32,11 @@ const FetchReports = () => {
     try {
       let url = ''
       if (reportType === 'day') {
-        url = 'https://futuresind.com/scary-house-ticket-management/public/api/tickets/daywisess'
+        url = 'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/daywisess'
       } else if (reportType === 'month') {
-        url = 'https://futuresind.com/scary-house-ticket-management/public/api/tickets/monthwisess'
+        url = 'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/monthwisess'
       } else if (reportType === 'year') {
-        url = 'https://futuresind.com/scary-house-ticket-management/public/api/tickets/yearwisess'
+        url = 'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/yearwisess'
       }
 
       const data = await fetchMainReportData(url, setGameData, setLoading, setError)

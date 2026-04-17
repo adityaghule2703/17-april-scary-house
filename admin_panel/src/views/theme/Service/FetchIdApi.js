@@ -1,7 +1,7 @@
 export const fetchTicketId = async (setTicketId, setError, setLoading) => {
   try {
     const response = await fetch(
-      'https://futuresind.com/scary-house-ticket-management/public/api/game-tickets?accept=app',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/game-tickets?accept=app',
       {
         headers: {
           'Content-Type': 'application/json',

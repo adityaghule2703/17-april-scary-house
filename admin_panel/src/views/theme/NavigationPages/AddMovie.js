@@ -64,7 +64,7 @@ const AddMovieForm = () => {
 
     try {
       await handleMovieSubmit(
-        'https://futuresind.com/scary-house-ticket-management/public/api/movies',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/movies',
         movieName,
         ticketPrice,
         movieType,

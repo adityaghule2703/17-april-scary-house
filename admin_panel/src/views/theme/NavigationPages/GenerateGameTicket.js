@@ -64,7 +64,7 @@ const GameTicket = () => {
     const fetchDiscountData = async () => {
       try {
         const response = await fetch(
-          'https://futuresind.com/scary-house-ticket-management/public/api/discounts',
+          'http://192.168.1.35/scary-house-ticket-management/public/api/discounts',
           {
             headers: {
               'Content-Type': 'application/json',
@@ -90,7 +90,7 @@ const GameTicket = () => {
     const fetchGamesData = async () => {
       try {
         const response = await fetch(
-          `https://futuresind.com/scary-house-ticket-management/public/api/games/${id}`,
+          `http://192.168.1.35/scary-house-ticket-management/public/api/games/${id}`,
           {
             headers: {
               'Content-Type': 'application/json',
@@ -124,7 +124,7 @@ const GameTicket = () => {
   const handleSubmit = async (event) => {
     event.preventDefault()
     await handleGameTicketSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/game-tickets',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/game-tickets',
       'POST',
       gameName,
       ticketDate,

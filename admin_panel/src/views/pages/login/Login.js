@@ -24,7 +24,7 @@ const Login = () => {
   const handleFormSubmit = async (event) => {
     event.preventDefault()
     await handleSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/login-admin',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/login-admin',
       'POST',
       username,
       password,

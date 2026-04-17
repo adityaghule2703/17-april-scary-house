@@ -27,7 +27,7 @@ const ExpenseView = () => {
 
   const fetchExpenseData = async () => {
     await fetchData(
-      'https://futuresind.com/scary-house-ticket-management/public/api/expenses',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/expenses',
       setExpenses,
       setLoading,
       setError,
@@ -36,7 +36,7 @@ const ExpenseView = () => {
 
   const handleDelete = async (id) => {
     handleDeleteFunction(
-      `https://futuresind.com/scary-house-ticket-management/public/api/expenses/${id}`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/expenses/${id}`,
       id,
       setExpenses,
     )

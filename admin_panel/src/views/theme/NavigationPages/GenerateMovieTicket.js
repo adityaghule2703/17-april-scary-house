@@ -45,7 +45,7 @@ const MovieTicketBooking = () => {
     const fetchMovies = async () => {
       try {
         const response = await axios.get(
-          'https://futuresind.com/scary-house-ticket-management/public/api/movies',
+          'http://192.168.1.35/scary-house-ticket-management/public/api/movies',
         )
         setMovies(response.data)
       } catch (error) {
@@ -57,7 +57,7 @@ const MovieTicketBooking = () => {
   }, [])
 
   fetchMainData(
-    'https://futuresind.com/scary-house-ticket-management/public/api/discounts',
+    'http://192.168.1.35/scary-house-ticket-management/public/api/discounts',
     setDiscounts,
     setLoading,
     setError,
@@ -185,7 +185,7 @@ const MovieTicketBooking = () => {
 
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/tickets/store',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/store',
         {
           method: 'POST',
           headers: {
@@ -224,7 +224,7 @@ const MovieTicketBooking = () => {
   const fetchData = async () => {
     try {
       const response = await axios.get(
-        'https://futuresind.com/scary-house-ticket-management/public/api/temporary',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/temporary',
       )
 
       const allocatedSeatsByMovie = {}
@@ -270,7 +270,7 @@ const MovieTicketBooking = () => {
   const fetchMovieSeats = async () => {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/temporary',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/temporary',
       )
       const data = await response.json()
 
@@ -298,7 +298,7 @@ const MovieTicketBooking = () => {
   const deleteDataForMovie = async (movieName) => {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/temporary?movie_name=' +
+        'http://192.168.1.35/scary-house-ticket-management/public/api/temporary?movie_name=' +
           encodeURIComponent(movieName),
       )
       const movieData = await response.json()
@@ -306,7 +306,7 @@ const MovieTicketBooking = () => {
       for (const movie of movieData) {
         if (movie.movie_name === movieName) {
           await fetch(
-            'https://futuresind.com/scary-house-ticket-management/public/api/temporary', // Assuming there's an ID property in the movie data
+            'http://192.168.1.35/scary-house-ticket-management/public/api/temporary', // Assuming there's an ID property in the movie data
             {
               method: 'DELETE',
             },

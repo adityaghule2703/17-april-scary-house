@@ -26,7 +26,7 @@ const GameTicketView = () => {
 
   const fetchGamesData = async () => {
     await fetchData(
-      `https://futuresind.com/scary-house-ticket-management/public/api/games?`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/games?`,
       setGames,
       setLoading,
       setError,

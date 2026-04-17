@@ -180,6 +180,16 @@ const _nav = [
         name: 'Operator movie Reports',
         to: '/theme/operatormoviereports',
       },
+      {
+        component: CNavItem,
+        name: 'Game Ticketwise Reports',
+        to: '/theme/gameticketwisereport',
+      },
+      {
+        component: CNavItem,
+        name: 'Movie Ticketwise Reports',
+        to: '/theme/movieticketwisereport',
+      },
     ],
   },
 ]

@@ -56,7 +56,7 @@ const AddGameForm = () => {
       .join(', ')
 
     await handleGameSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/games',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/games',
       'POST',
       gameName,
       ticketPrice,

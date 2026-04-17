@@ -27,7 +27,7 @@ const AddManager = () => {
   const handleFormSubmit = async (event) => {
     event.preventDefault()
     await handleManagerSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/register-manager',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/register-manager',
       'POST',
       name, // Pass username instead of name
       username,

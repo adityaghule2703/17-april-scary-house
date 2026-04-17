@@ -35,7 +35,7 @@ const OperatorList = () => {
 
   const fetchOperatorData = async () => {
     await fetchMainData(
-      'https://futuresind.com/scary-house-ticket-management/public/api/operators',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/operators',
       setOperators,
       setLoading,
       setError,
@@ -44,7 +44,7 @@ const OperatorList = () => {
 
   const handleDelete = async (id) => {
     handleOperatorDeleteFunction(
-      `https://futuresind.com/scary-house-ticket-management/public/api/admin/delete-operator/${id}`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/admin/delete-operator/${id}`,
       id,
       'Bearer  1|HyZQQoTUHp4gItC6NqSffwZkqF8ylrUuFQv8l67Z84b8fad0',
       setOperators,

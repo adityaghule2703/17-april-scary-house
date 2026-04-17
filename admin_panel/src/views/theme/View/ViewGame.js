@@ -29,7 +29,7 @@ const GamesList = () => {
 
   const fetchGamesData = async () => {
     await fetchData(
-      `https://futuresind.com/scary-house-ticket-management/public/api/games?`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/games?`,
       setGames,
       setLoading,
       setError,
@@ -42,7 +42,7 @@ const GamesList = () => {
 
   const handleDelete = (id) => {
     handleDeleteFunction(
-      `https://futuresind.com/scary-house-ticket-management/public/api/games/${id}`,
+      `http://192.168.1.35/scary-house-ticket-management/public/api/games/${id}`,
       id,
       setGames,
     )

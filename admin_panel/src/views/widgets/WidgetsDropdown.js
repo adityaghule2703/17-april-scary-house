@@ -51,7 +51,7 @@ const WidgetsDropdown = (props) => {
 
   const fetchGames = async () => {
     try {
-      const endpoint = 'https://futuresind.com/scary-house-ticket-management/public/api/games?'
+      const endpoint = 'http://192.168.1.35/scary-house-ticket-management/public/api/games?'
       const data = await fetchGameName(endpoint)
       setGames(data)
     } catch (error) {
@@ -61,7 +61,7 @@ const WidgetsDropdown = (props) => {
 
   const fetchDeletedGamesTicketsCount = async () => {
     try {
-      const response = await fetch('https://futuresind.com/scary-house-ticket-management/public/api/game-ticket/deleted/count')
+      const response = await fetch('http://192.168.1.35/scary-house-ticket-management/public/api/game-ticket/deleted/count')
 
       if (!response.ok) {
         throw new Error('Network response was not ok')
@@ -85,7 +85,7 @@ const WidgetsDropdown = (props) => {
 
   const fetchDeletedMoviesTicketsCount = async () => {
     try {
-      const response = await fetch('https://futuresind.com/scary-house-ticket-management/public/api/tickets/deleted/count')
+      const response = await fetch('http://192.168.1.35/scary-house-ticket-management/public/api/tickets/deleted/count')
 
       if (!response.ok) {
         throw new Error('Network response was not ok')
@@ -127,7 +127,7 @@ const WidgetsDropdown = (props) => {
       }
 
       const today = new Date().toISOString().slice(0, 10)
-      const endpoint = `https://futuresind.com/scary-house-ticket-management/public/api/daily`
+      const endpoint = `http://192.168.1.35/scary-house-ticket-management/public/api/daily`
       const response = await fetch(endpoint)
       const responseData = await response.json()
 
@@ -168,7 +168,7 @@ const WidgetsDropdown = (props) => {
 
   const fetchPaymentsData = async (paymentMethod) => {
     try {
-      const apiUrl = `https://futuresind.com/scary-house-ticket-management/public/api/daywise`
+      const apiUrl = `http://192.168.1.35/scary-house-ticket-management/public/api/daywise`
       const response = await fetch(apiUrl)
       const data = await response.json()
 
@@ -207,7 +207,7 @@ const WidgetsDropdown = (props) => {
 
   const fetchMovies = async () => {
     try {
-      const endpoint = 'https://futuresind.com/scary-house-ticket-management/public/api/movies'
+      const endpoint = 'http://192.168.1.35/scary-house-ticket-management/public/api/movies'
       const data = await fetchMovieName(endpoint, setMovie, setLoading, setError)
 
       if (Array.isArray(data)) {
@@ -232,7 +232,7 @@ const WidgetsDropdown = (props) => {
 
       const today = new Date().toISOString().slice(0, 10) // Get today's date in 'YYYY-MM-DD' format
       const endpoint =
-        'https://futuresind.com/scary-house-ticket-management/public/api/tickets/permanent/daily'
+        'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/permanent/daily'
       const response = await fetch(endpoint)
 
       if (!response.ok) {

@@ -24,14 +24,14 @@ const FetchReports = () => {
   const [movieData, setMovieData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [reportType, setReportType] = useState('day') // State for the report type
-  const [movies, setMovies] = useState([]) // State for movie names dropdown
-  const [selectedMovie, setSelectedMovie] = useState('') // State for selected movie name
+  const [reportType, setReportType] = useState('day') 
+  const [movies, setMovies] = useState([]) 
+  const [selectedMovie, setSelectedMovie] = useState('') 
 
   useEffect(() => {
     fetchMovieData()
     fetchMovieNames()
-  }, [reportType, selectedMovie]) // Refetch data when reportType or selectedMovie changes
+  }, [reportType, selectedMovie]) 
 
   const fetchMovieData = async () => {
     try {
@@ -40,13 +40,13 @@ const FetchReports = () => {
 
       if (reportType === 'day') {
         url =
-          'https://futuresind.com/scary-house-ticket-management/public/api/tickets/permanent/daily'
+          'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/permanent/daily'
       } else if (reportType === 'month') {
         url =
-          'https://futuresind.com/scary-house-ticket-management/public/api/tickets/permanent/monthly'
+          'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/permanent/monthly'
       } else if (reportType === 'year') {
         url =
-          'https://futuresind.com/scary-house-ticket-management/public/api/tickets/permanent/yearly'
+          'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/permanent/yearly'
       }
 
       const data = await fetchMainReportData(url, setMovieData, setLoading, setError)
@@ -59,7 +59,7 @@ const FetchReports = () => {
         responseData = data.tickets_per_year.filter((item) => item.movie_name === selectedMovie)
       }
 
-      setMovieData(responseData) // Ensure movieData is always set, even if it's an empty array
+      setMovieData(responseData) 
       setLoading(false)
       setError(null)
     } catch (error) {
@@ -71,7 +71,7 @@ const FetchReports = () => {
   const fetchMovieNames = async () => {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/movies',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/movies',
       )
       const data = await response.json()
       setMovies(data)

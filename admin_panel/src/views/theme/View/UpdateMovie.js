@@ -45,7 +45,7 @@ const UpdateMovie = () => {
   const fetchMovieData = async () => {
     try {
       const response = await fetch(
-        `https://futuresind.com/scary-house-ticket-management/public/api/movies/${id}`,
+        `http://192.168.1.35/scary-house-ticket-management/public/api/movies/${id}`,
         {
           method: 'GET',
           headers: {
@@ -109,7 +109,7 @@ const UpdateMovie = () => {
       formData.append('rules', selectedRulesString)
 
       const response = await fetch(
-        `https://futuresind.com/scary-house-ticket-management/public/api/movies/${id}`,
+        `http://192.168.1.35/scary-house-ticket-management/public/api/movies/${id}`,
         {
           method: 'PUT',
           body: formData,
@@ -202,7 +202,7 @@ const UpdateMovie = () => {
                     {movieImageUrl && (
                       <div className="mb-3">
                         <img
-                          src={`https://futuresind.com/scary-house-ticket-management/public/images/${movieImageUrl}`}
+                          src={`http://192.168.1.35/scary-house-ticket-management/public/images/${movieImageUrl}`}
                           style={{ width: '100%', maxHeight: '300px', objectFit: 'cover' }}
                           alt={`${movieName} image`}
                         />

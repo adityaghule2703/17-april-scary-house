@@ -42,7 +42,7 @@ const AddExpenseForm = () => {
   const fetchExpenseCategories = async () => {
     try {
       const response = await fetch(
-        'https://futuresind.com/scary-house-ticket-management/public/api/expense-categories',
+        'http://192.168.1.35/scary-house-ticket-management/public/api/expense-categories',
         {
           headers: {
             'Content-Type': 'application/json',
@@ -66,7 +66,7 @@ const AddExpenseForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault()
     await handleExpenseSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/expenses',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/expenses',
       'POST',
       expenseName,
       expenseDate,

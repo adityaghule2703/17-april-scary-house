@@ -25,7 +25,7 @@ const AddDiscount = () => {
   const handleSubmit = async (event) => {
     event.preventDefault()
     await handleDiscountSubmit(
-      'https://futuresind.com/scary-house-ticket-management/public/api/discounts',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/discounts',
       'POST',
       discountType,
       setError,

@@ -37,11 +37,11 @@ const FetchOperatorReports = () => {
     try {
       let url = ''
       if (reportType === 'day') {
-        url = `https://futuresind.com/scary-house-ticket-management/public/api/daily?operator=${selectedOperator}`
+        url = `http://192.168.1.35/scary-house-ticket-management/public/api/daily?operator=${selectedOperator}`
       } else if (reportType === 'month') {
-        url = `https://futuresind.com/scary-house-ticket-management/public/api/monthly?operator=${selectedOperator}`
+        url = `http://192.168.1.35/scary-house-ticket-management/public/api/monthly?operator=${selectedOperator}`
       } else if (reportType === 'year') {
-        url = `https://futuresind.com/scary-house-ticket-management/public/api/yearly?operator=${selectedOperator}`
+        url = `http://192.168.1.35/scary-house-ticket-management/public/api/yearly?operator=${selectedOperator}`
       }
 
       const data = await fetchMainReportData(url, setGameData, setLoading, setError)
@@ -63,7 +63,7 @@ const FetchOperatorReports = () => {
 
   const fetchOperators = async () => {
     await fetchMainData(
-      'https://futuresind.com/scary-house-ticket-management/public/api/operators',
+      'http://192.168.1.35/scary-house-ticket-management/public/api/operators',
       setOperators,
       setLoading,
       setError,

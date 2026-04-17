@@ -48,11 +48,11 @@ const FetchReports = () => {
   const fetchCombinedData = async (type) => {
     let url = ''
     if (type === 'day') {
-      url = 'https://futuresind.com/scary-house-ticket-management/public/api/tickets/daywisess'
+      url = 'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/daywisess'
     } else if (type === 'month') {
-      url = 'https://futuresind.com/scary-house-ticket-management/public/api/tickets/monthwisess'
+      url = 'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/monthwisess'
     } else if (type === 'year') {
-      url = 'https://futuresind.com/scary-house-ticket-management/public/api/tickets/yearwisess'
+      url = 'http://192.168.1.35/scary-house-ticket-management/public/api/tickets/yearwisess'
     }
 
     try {

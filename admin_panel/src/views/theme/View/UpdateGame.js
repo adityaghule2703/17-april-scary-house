@@ -43,7 +43,7 @@ const UpdateGameForm = () => {
   const fetchGameData = async () => {
     try {
       const response = await fetch(
-        `https://futuresind.com/scary-house-ticket-management/public/api/games/${id}`,
+        `http://192.168.1.35/scary-house-ticket-management/public/api/games/${id}`,
         {
           method: 'GET',
           headers: {
@@ -94,7 +94,7 @@ const UpdateGameForm = () => {
       formData.append('rules', selectedRuleValues.join(', '))
 
       const response = await fetch(
-        `https://futuresind.com/scary-house-ticket-management/public/api/games/${id}`,
+        `http://192.168.1.35/scary-house-ticket-management/public/api/games/${id}`,
         {
           method: 'PUT',
           body: formData,
